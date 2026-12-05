@@ -10,6 +10,7 @@
 | **Course Name** | Cryptography and Cyber Law |
 | **Course Code** | ICT4115 |
 | **Course Instructor** | Ziaur Rahman |
+| **Live Demo** | [https://imsajeeb.github.io/cipher_playfire_affine_hill/](https://imsajeeb.github.io/cipher_playfire_affine_hill/) |
 
 ---
 
