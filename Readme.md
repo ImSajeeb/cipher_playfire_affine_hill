@@ -68,9 +68,9 @@ CryptoLab is designed to make those ideas easier to understand through experimen
 
 The application uses the alphabet mapping:
 
-$$
+```math
 A = 0,\ B = 1,\ C = 2,\ \ldots,\ Z = 25
-$$
+```
 
 ## Features
 
@@ -84,6 +84,7 @@ $$
 - Animate the displayed calculation steps.
 - Copy the generated result.
 - Move the result back into the input field to try the reverse operation.
+
 </details>
 
 <details>
@@ -94,6 +95,7 @@ $$
 - Worked examples and important key conditions.
 - A comparison table for the three ciphers.
 - Key terms and revision notes for lab preparation and viva practice.
+
 </details>
 
 <details>
@@ -106,6 +108,7 @@ $$
 - Hill key-matrix visualizer.
 - Hill determinant and modular inverse display.
 - Input/output letter-frequency visualizer.
+
 </details>
 
 <details>
@@ -115,6 +118,7 @@ $$
 - Immediate feedback with a short explanation.
 - Score tracking.
 - Restart option.
+
 </details>
 
 ---
@@ -189,15 +193,15 @@ The Affine cipher transforms one letter at a time using a linear function modulo
 
 **Encryption**
 
-$$
+```math
 E(x) = (ax + b) \bmod 26
-$$
+```
 
 **Decryption**
 
-$$
+```math
 D(y) = a^{-1}(y - b) \bmod 26
-$$
+```
 
 Where:
 
@@ -211,9 +215,9 @@ Where:
 
 The multiplicative key must satisfy:
 
-$$
+```math
 \gcd(a, 26) = 1
-$$
+```
 
 Otherwise, the modular inverse does not exist and the key cannot be used for reversible Affine encryption over the 26-letter alphabet.
 
@@ -234,15 +238,15 @@ Valid values of `a` are:
 
 Calculation:
 
-$$
+```math
 E(2) = (5 \times 2 + 8) \bmod 26 = 18 = S
-$$
+```
 
 For decryption, $5^{-1} \bmod 26 = 21$:
 
-$$
+```math
 D(18) = 21(18 - 8) \bmod 26 = 2 = C
-$$
+```
 
 **In the application**
 
@@ -260,6 +264,7 @@ $$
 - Changing either key changes the substitution mapping.
 - An invalid `a` value is rejected with an explanatory message.
 - Spaces and punctuation are retained by the Affine implementation.
+
 </details>
 
 ### 2. Playfair Cipher
@@ -322,6 +327,7 @@ The application builds the key square automatically and displays the prepared di
 - Repeated letters in a pair are separated during encryption preparation.
 - Decrypted text can contain filler characters. These are not automatically removed because the application cannot always determine whether a filler was part of the original message.
 - Spaces and punctuation are not preserved by the Playfair text-cleaning step.
+
 </details>
 
 ### 3. Hill Cipher
@@ -335,15 +341,15 @@ This application supports:
 
 **Encryption**
 
-$$
+```math
 C = K \times P \pmod{26}
-$$
+```
 
 **Decryption**
 
-$$
+```math
 P = K^{-1} \times C \pmod{26}
-$$
+```
 
 Where:
 
@@ -358,17 +364,17 @@ The implementation uses **column vectors** and computes $K \times P$. Matrix mul
 
 The determinant of the key matrix must have a modular inverse modulo 26:
 
-$$
+```math
 \gcd(\det(K), 26) = 1
-$$
+```
 
 If this condition is not satisfied, the key matrix is not invertible modulo 26 and cannot be used for reversible Hill encryption.
 
 **Matrix inverse**
 
-$$
-K^{-1} = \det(K)^{-1} \operatorname{adj}(K) \pmod{26}
-$$
+```math
+K^{-1} = \det(K)^{-1} \cdot \mathrm{adj}(K) \pmod{26}
+```
 
 The application calculates the determinant, checks the modular inverse condition, and displays the inverse matrix when one exists.
 
@@ -376,13 +382,9 @@ The application calculates the determinant, checks the modular inverse condition
 
 Use the following 2 × 2 key matrix:
 
-$$
-K =
-\begin{bmatrix}
-3 & 3 \\
-2 & 5
-\end{bmatrix}
-$$
+```math
+K = \begin{bmatrix} 3 & 3 \\ 2 & 5 \end{bmatrix}
+```
 
 Plaintext:
 
@@ -392,45 +394,21 @@ HI
 
 Convert the letters:
 
-$$
+```math
 H = 7,\quad I = 8
-$$
+```
 
 Then:
 
-$$
-P =
-\begin{bmatrix}
-7 \\
-8
-\end{bmatrix}
-$$
+```math
+P = \begin{bmatrix} 7 \\ 8 \end{bmatrix}
+```
 
 Calculate:
 
-$$
-C =
-\begin{bmatrix}
-3 & 3 \\
-2 & 5
-\end{bmatrix}
-\begin{bmatrix}
-7 \\
-8
-\end{bmatrix}
-\bmod 26
-=
-\begin{bmatrix}
-45 \\
-54
-\end{bmatrix}
-\bmod 26
-=
-\begin{bmatrix}
-19 \\
-2
-\end{bmatrix}
-$$
+```math
+C = \begin{bmatrix} 3 & 3 \\ 2 & 5 \end{bmatrix} \begin{bmatrix} 7 \\ 8 \end{bmatrix} \bmod 26 = \begin{bmatrix} 45 \\ 54 \end{bmatrix} \bmod 26 = \begin{bmatrix} 19 \\ 2 \end{bmatrix}
+```
 
 Therefore:
 
@@ -456,6 +434,7 @@ Ciphertext: TC
 - Encryption pads the cleaned plaintext with `X` when its length is not divisible by the matrix dimension.
 - Decryption requires the ciphertext length to be divisible by the selected matrix dimension.
 - Padding characters may remain after decryption.
+
 </details>
 
 ---
@@ -504,17 +483,17 @@ Enter an integer and a modulus to calculate the remainder. For modulus 26, the r
 
 Example:
 
-$$
+```math
 43 \bmod 26 = 17 \rightarrow R
-$$
+```
 
 **Modular inverse finder**
 
 Enter a value `a` and modulus `m` to search for a value $a^{-1}$ satisfying:
 
-$$
+```math
 a \times a^{-1} \equiv 1 \pmod{m}
-$$
+```
 
 If no inverse exists, the tool explains that the values are not relatively prime.
 
@@ -543,23 +522,24 @@ Answer each question to see feedback and track the score. Use **Restart quiz** t
 <details>
   <summary><strong>Affine cipher formulas</strong></summary>
 
-$$
+```math
 E(x) = (ax + b) \bmod 26
-$$
+```
 
-$$
+```math
 D(y) = a^{-1}(y - b) \bmod 26
-$$
+```
 
-$$
+```math
 a a^{-1} \equiv 1 \pmod{26}
-$$
+```
 
 Validity condition:
 
-$$
+```math
 \gcd(a, 26) = 1
-$$
+```
+
 </details>
 
 <details>
@@ -569,28 +549,30 @@ $$
 - Same column: move down for encryption and up for decryption.
 - Rectangle: exchange the column positions while keeping the original rows.
 - The square contains 25 letters because `I` and `J` share a cell.
+
 </details>
 
 <details>
   <summary><strong>Hill cipher formulas</strong></summary>
 
-$$
+```math
 C = KP \pmod{26}
-$$
+```
 
-$$
+```math
 P = K^{-1}C \pmod{26}
-$$
+```
 
-$$
-K^{-1} = \det(K)^{-1} \operatorname{adj}(K) \pmod{26}
-$$
+```math
+K^{-1} = \det(K)^{-1} \cdot \mathrm{adj}(K) \pmod{26}
+```
 
 Validity condition:
 
-$$
+```math
 \gcd(\det(K), 26) = 1
-$$
+```
+
 </details>
 
 ### Cipher comparison
@@ -663,6 +645,7 @@ Use these experiments to understand how each cipher behaves.
 3. Change `a` to `2`.
 4. Try encrypting again.
 5. Observe why the application rejects a key whose multiplicative value has no inverse modulo 26.
+
 </details>
 
 <details>
@@ -673,6 +656,7 @@ Use these experiments to understand how each cipher behaves.
 3. Encrypt the message.
 4. Inspect how the repeated `L` characters are separated into valid pairs.
 5. Decrypt the output and identify the filler character.
+
 </details>
 
 <details>
@@ -683,6 +667,7 @@ Use these experiments to understand how each cipher behaves.
 3. Observe the determinant and inverse matrix.
 4. Change one or more values to create a matrix whose determinant is not coprime to 26.
 5. Try encryption and inspect the validation message.
+
 </details>
 
 <details>
@@ -693,6 +678,7 @@ Use these experiments to understand how each cipher behaves.
 3. Switch to the 3 × 3 matrix.
 4. Encrypt the same message again.
 5. Compare the block calculations and padding behavior.
+
 </details>
 
 <details>
@@ -703,6 +689,7 @@ Use these experiments to understand how each cipher behaves.
 3. Confirm that the inverse is `21`.
 4. Try `2` with modulus `26`.
 5. Compare the results and explain why an inverse does not exist for the second pair.
+
 </details>
 
 ---
